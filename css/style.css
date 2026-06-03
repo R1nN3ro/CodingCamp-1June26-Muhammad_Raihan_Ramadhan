@@ -1,0 +1,233 @@
+/* ==========================================================================
+   GLOBAL STYLES & VARIABLES
+   ========================================================================== */
+:root {
+    --bg-color: #6200ea;
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --accent-color: #6200ea;
+    --accent-hover: #4a00b2;
+    --border-color: #dddddd;
+}
+
+/* Variabel untuk Dark Mode */
+body.dark-mode {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-main: #f5f5f5;
+    --text-muted: #aaaaaa;
+    --accent-color: #bb86fc;
+    --accent-hover: #9c27b0;
+    --border-color: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   DASHBOARD GRID LAYOUT
+   ========================================================================== */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    color: var(--text-main);
+}
+
+/* Greeting Card memenuhi 2 kolom atas */
+.greeting-card {
+    grid-column: span 2;
+    text-align: center;
+    position: relative;
+}
+
+/* ==========================================================================
+   COMPONENTS & UTILITIES
+   ========================================================================== */
+
+/* Tombol Theme Toggle (Dark Mode) */
+.btn-theme {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.btn-theme:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+body.dark-mode .btn-theme:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Jam & Tanggal */
+#time-display {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+}
+#date-display {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+#greeting-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* Custom Name Editable Span */
+#name-display {
+    border-bottom: 2px dashed var(--accent-color);
+    padding-bottom: 2px;
+    cursor: pointer;
+}
+#name-display:focus {
+    outline: none;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-bottom-style: solid;
+}
+
+/* Focus Timer */
+.timer-card {
+    text-align: center;
+}
+.timer-card h3, .tasks-card h3, .links-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+#timer-display {
+    font-size: 4rem;
+    font-weight: bold;
+    margin: 20px 0;
+}
+.timer-controls button {
+    background-color: #e0e0e0;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #333333;
+}
+#btn-start {
+    background-color: var(--accent-color);
+    color: white;
+}
+#btn-start:hover { background-color: var(--accent-hover); }
+.timer-controls button:not(#btn-start):hover { background-color: #d5d5d5; }
+
+/* Input Groups (Tasks & Links) */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.input-group input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+}
+.input-group input:focus {
+    outline: 2px solid var(--accent-color);
+}
+.input-group button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.input-group button:hover { background-color: var(--accent-hover); }
+
+/* To-Do List Items */
+#task-list {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+.task-item.completed span {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+.btn-delete {
+    background: none;
+    border: none;
+    color: #ff3333;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Quick Links Buttons */
+#links-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.btn-link {
+    background-color: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.btn-link:hover { background-color: var(--accent-hover); }
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+    .greeting-card {
+        grid-column: span 1;
+    }
+}
